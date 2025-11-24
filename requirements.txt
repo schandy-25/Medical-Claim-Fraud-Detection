@@ -1,0 +1,8 @@
+torch==2.9.1
+torch-geometric==2.7.0
+numpy
+pandas
+scikit-learn
+tqdm
+matplotlib
+seaborn
