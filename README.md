@@ -78,7 +78,7 @@ Built a **bipartite patient–provider graph**:
 
 ### Precision@k Comparison
 
-<!-- INSERT: bar chart comparing tabular IF vs GraphSAGE IF precision at 5%, 10%, 15%, 20% -->
+<img src="images/images.png" style="border: 2px solid black"/>
 
 ---
 
@@ -120,8 +120,7 @@ jupyter notebook medical_claim_fraud_graphsage.ipynb
 ## File Structure
 
 ```
-├── medical_claim_fraud_graphsage.ipynb   # Full pipeline
-├── data/                                  # Place Kaggle CSVs here (not included)
+├── notebooks/medical_claim_fraud_graphsage.ipynb   # Full pipeline                               
 ├── images/                                # Result plots
 └── README.md
 ```
@@ -134,4 +133,3 @@ Modeling claims as a **patient–provider knowledge graph** captures behavioral 
 
 ---
 
-*MS Data Science project — Indiana University, Bloomington (2025)*
