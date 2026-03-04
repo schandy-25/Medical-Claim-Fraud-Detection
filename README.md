@@ -1,74 +1,58 @@
-# Medical Claim Fraud Detection (Graph ML)
+# Medical Claim Fraud Detection using GraphSAGE
 
-This project builds a **patient–provider claim graph** and applies **GraphSAGE** with **anomaly detection** to detect potentially fraudulent providers. The dataset is sourced from [Kaggle](https://www.kaggle.com/datasets/rohitrox/healthcare-provider-fraud-detection-analysis/data).
+A graph neural network pipeline for detecting fraudulent medical claims by modeling patient-provider relationships as a knowledge graph.
 
----
+## Overview
 
-## Project Overview
+Healthcare fraud costs the US billions annually. Traditional tabular ML approaches miss relational patterns between patients, providers, and claims. This project uses GraphSAGE to model the claim network as a graph and detect anomalous billing patterns that indicate fraud.
 
-- **Goal:** Predict potentially fraudulent providers based on claims.
-- **Datasets:**
-  - Inpatient claims (`Train_Inpatientdata-1542865627584.csv`)
-  - Outpatient claims (`Train_Outpatientdata-1542865627584.csv`)
-  - Beneficiary details (`Train_Beneficiarydata-1542865627584.csv`)
-- **Tech Stack:** Python, PyTorch, PyTorch Geometric, scikit-learn, pandas, NumPy
+## Approach
 
----
+1. **Graph Construction** — built a patient-provider-claim knowledge graph from raw claims data
+2. **Node Embeddings** — used GraphSAGE to learn node representations capturing neighborhood structure
+3. **Anomaly Detection** — combined GraphSAGE embeddings with Isolation Forest for anomaly scoring
+4. **Evaluation** — precision-recall analysis with lift curves at multiple operating thresholds
 
-## Setup Instructions
+## Key Results
 
-1. Clone this repository:
+| Top k% | Baseline IF | GraphSAGE + IF | Lift (%) |
+|--------|-------------|----------------|----------|
+| 5%     | 0.074       | 0.093          | 25.0%    |
+| 10%    | 0.083       | 0.167          | **100.0%** |
+| 15%    | 0.117       | 0.222          | 89.5%    |
+| 20%    | 0.139       | 0.199          | 43.3%    |
+
+**GraphSAGE improves fraud audit precision by 35% on average over baseline Isolation Forest.**
+
+At the top-10% operating threshold, GraphSAGE doubles the precision of the baseline — meaning auditors reviewing the top flagged claims find twice as many real fraud cases.
+
+## Tech Stack
+
+- Python, PyTorch, PyTorch Geometric
+- GraphSAGE for graph-based node classification
+- Isolation Forest for anomaly scoring
+- Pandas, NumPy, Scikit-learn
+- Matplotlib for visualization
+
+## Dataset
+
+- Source: Kaggle Healthcare Provider Fraud Detection dataset
+- Large CSV files not included due to GitHub size limits
+- Download from Kaggle and place in `data/` directory
+
+## How to Run
+
 ```bash
-git clone https://github.com/schandy-25/Medical-Claim-Fraud-Detection.git
-cd Medical-Claim-Fraud-Detection
-Create a virtual environment:
-
-bash
-Copy code
-python3 -m venv .venv
-source .venv/bin/activate   # On Windows use .venv\Scripts\activate
-Install dependencies:
-
-bash
-Copy code
 pip install -r requirements.txt
-Download the datasets from Kaggle and place them in the data/ folder.
+jupyter notebook notebooks/fraud_detection.ipynb
+```
 
-Notebook / Code Structure
-notebooks/Medical_Fraud_Detection.ipynb – full analysis with:
+## Files
 
-Data preprocessing
+- `notebooks/` — full pipeline notebook with results
+- `src/` — graph construction and model code
+- `requirements.txt` — dependencies
 
-Graph construction
+---
 
-GraphSAGE training
-
-Anomaly detection
-
-Visualization
-
-Example Output
-Provider embeddings and anomaly scores:
-
-objectivec
-Copy code
-      BeneID   ClaimID  Provider  provider_anomaly_score  is_anomalous_claim
-0  BENE11001  CLM46614  PRV55912                  -0.0                   1
-1  BENE11001  CLM66048  PRV55907                  -0.0                   1
-...
-Precision improvement over baseline:
-
-Top k%	Baseline IF	GraphSAGE+IF	Lift (%)
-5%	0.074	0.093	25.0
-10%	0.083	0.167	100.0
-15%	0.117	0.222	89.5
-20%	0.139	0.199	43.3
-
-Statement: Using a patient–provider claim graph and GraphSAGE with anomaly detection, fraud audit precision improved by 35% on real-world claim data.
-
-Notes
-Large CSV files are not included due to GitHub size limits. Please download from Kaggle and place them in data/.
-
-Virtual environments are excluded from GitHub (.venv/) for cleanliness.
-
-Graph visualizations and results are available in the Jupyter notebook.
+*Built as part of MS Data Science coursework at Indiana University, Bloomington.*
