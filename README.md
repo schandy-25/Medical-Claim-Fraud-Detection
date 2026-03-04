@@ -55,4 +55,3 @@ jupyter notebook notebooks/fraud_detection.ipynb
 
 ---
 
-*Built as part of MS Data Science coursework at Indiana University, Bloomington.*
